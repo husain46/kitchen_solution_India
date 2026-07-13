@@ -1,0 +1,164 @@
+/* ============================================================
+   KITCHEN SERVICES INDIA — V2.0 COMPONENTS
+============================================================ */
+
+/* ============================================================
+   HOMEPAGE HERO — cinematic, organic curve, sketch accent
+============================================================ */
+.hero{
+  position: relative; min-height: 100vh; display:flex; align-items:center; overflow:hidden;
+  background: var(--navy);
+}
+.hero-media{ position:absolute; inset:0; z-index:0; }
+.hero-media img{ width:100%; height:100%; object-fit:cover; transform: scale(1.06); }
+.hero-scrim{
+  position:absolute; inset:0; z-index:1;
+  background: linear-gradient(100deg, rgba(8,16,64,0.72) 5%, rgba(8,16,64,0.35) 42%, rgba(8,16,64,0.12) 75%);
+}
+.hero-curve{ position:absolute; bottom:-2px; left:0; width:100%; z-index:2; line-height:0; }
+.hero-curve svg{ width:100%; height:90px; display:block; }
+
+.hero-content{
+  position:relative; z-index:3; max-width: var(--container); margin: 0 auto; padding: 160px 24px 120px; width:100%;
+  color: var(--ivory);
+}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:10px; padding: 9px 20px 9px 10px;
+  background: rgba(255,247,205,0.1); border: 1px solid rgba(255,247,205,0.25); border-radius: var(--r-pill);
+  font-size: 0.75rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom: 32px;
+}
+.hero-badge .dot{ width:26px; height:26px; border-radius:50%; background: var(--gold); color: var(--navy-deep); display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-weight:600; font-size:0.7rem; }
+
+.hero-title{ font-family: var(--serif); font-weight: 400; line-height: 1.0; }
+.hero-title .line{ display:block; font-size: clamp(3rem, 8vw, 6.6rem); letter-spacing: -0.01em; overflow:hidden; }
+.hero-title .line-accent{ color: var(--gold); font-style:italic; }
+
+.hero-tagline{ margin-top: 30px; font-size: 1.08rem; color: rgba(255,247,205,0.78); max-width: 480px; line-height:1.6; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap: 16px; margin-top: 44px; }
+
+.hero-sketch-panel{
+  position:absolute; right: 6%; bottom: 14%; width: 210px; border-radius: var(--r-md);
+  overflow:hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.4); z-index:3;
+  border: 1px solid rgba(255,247,205,0.2); display:none;
+}
+.hero-sketch-panel img{ width:100%; display:block; opacity:0.92; }
+@media (min-width: 1024px){ .hero-sketch-panel{ display:block; } }
+
+.hero-scroll-cue{
+  position:absolute; bottom: 32px; left:50%; transform: translateX(-50%); z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:10px; color: rgba(255,247,205,0.7);
+}
+.hero-scroll-cue span{ width:1px; height: 40px; background: rgba(255,247,205,0.35); position:relative; overflow:hidden; }
+.hero-scroll-cue span::after{ content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background: var(--gold); animation: scrollcue 2.2s ease-in-out infinite; }
+@keyframes scrollcue{ 50%{ top:0; } 100%{ top:100%; } }
+
+/* ============================================================
+   INTERIOR PAGE HEADER — organic curved hero for non-home pages
+============================================================ */
+.page-header{
+  position:relative; padding: 200px 24px 130px; background: var(--navy); overflow:hidden; color: var(--ivory);
+  min-height: 62vh; display:flex; align-items:flex-end;
+}
+.page-header-media{ position:absolute; inset:0; z-index:0; }
+.page-header-media img{ width:100%; height:100%; object-fit:cover; opacity:0.85; }
+.page-header-scrim{
+  position:absolute; inset:0; z-index:0;
+  background: linear-gradient(180deg, rgba(8,16,64,0.9) 0%, rgba(8,16,64,0.68) 45%, rgba(8,16,64,0.42) 100%);
+}
+.page-header-curve{ position:absolute; bottom:-2px; left:0; width:100%; z-index:1; line-height:0; }
+.page-header-curve svg{ width:100%; height:70px; display:block; }
+.page-header-inner{ max-width: var(--container); margin:0 auto; position:relative; z-index:2; width:100%; }
+.page-eyebrow{ font-size:0.76rem; letter-spacing:0.2em; text-transform:uppercase; color: var(--gold-soft); margin-bottom:20px; }
+.page-title{ font-family: var(--serif); font-weight:400; font-size: clamp(2.4rem,5.4vw,4.4rem); line-height:1.08; max-width: 780px; }
+.page-title em{ color: var(--gold); font-style:italic; }
+.page-sub{ margin-top: 22px; max-width: 540px; color: rgba(255,247,205,0.72); font-size:1.02rem; line-height:1.6; }
+.page-breadcrumb{ margin-top:30px; font-size:0.78rem; color: rgba(255,247,205,0.5); display:flex; gap:10px; align-items:center; }
+.page-breadcrumb a{ color: rgba(255,247,205,0.8); }
+.page-breadcrumb a:hover{ color: var(--gold); }
+
+/* ============================================================
+   FLOATING CTA — expandable glass panel (call/whatsapp/book)
+============================================================ */
+.floating-cta{ position: fixed; right: 22px; bottom: 22px; z-index: 900; display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+.floating-cta-panel{
+  display:flex; flex-direction:column; gap:10px; margin-bottom: 4px;
+  opacity:0; transform: translateY(14px) scale(0.94); pointer-events:none;
+  transition: opacity .4s var(--ease-soft), transform .4s var(--ease-soft); transform-origin: bottom right;
+}
+.floating-cta.open .floating-cta-panel{ opacity:1; transform: translateY(0) scale(1); pointer-events:all; }
+.floating-cta-item{
+  display:flex; align-items:center; gap:12px;
+  background: rgba(255,255,255,0.85); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  color: var(--navy); padding: 13px 22px 13px 14px; border-radius: var(--r-pill);
+  box-shadow: 0 14px 34px rgba(13,26,99,0.2); font-size: 0.85rem; font-weight: 600; white-space:nowrap;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s ease;
+  border: 1px solid rgba(255,255,255,0.6);
+}
+.floating-cta-item:hover{ transform: translateX(-4px); background: var(--white); box-shadow: 0 18px 40px rgba(13,26,99,0.26); }
+.floating-cta-item .icon{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; }
+.floating-cta-item.call .icon{ background: rgba(13,26,99,0.08); color: var(--navy); }
+.floating-cta-item.whatsapp .icon{ background: #25D366; color: var(--white); }
+.floating-cta-item.book .icon{ background: var(--gold); color: var(--navy-deep); }
+.floating-cta-toggle{
+  width:64px; height:64px; border-radius:50%; background: var(--navy); color: var(--gold-soft);
+  display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+  box-shadow: 0 16px 36px rgba(13,26,99,0.4); transition: transform .5s var(--ease), background .3s ease;
+}
+.floating-cta-toggle:hover{ background: var(--navy-deep); }
+.floating-cta.open .floating-cta-toggle{ transform: rotate(135deg); }
+.floating-cta-toggle svg{ width:24px; height:24px; }
+
+/* ============================================================
+   FOOTER — luxury navy, gold accents, rounded top
+============================================================ */
+.footer{ background: var(--navy-deep); color: var(--ivory); padding-top: 110px; position:relative; }
+.footer-curve{ position:absolute; top:-1px; left:0; width:100%; line-height:0; }
+.footer-curve svg{ width:100%; height:70px; display:block; }
+.footer-cta{ text-align:center; max-width: 720px; margin: 0 auto 100px; padding: 0 24px; }
+.footer-cta h2{ font-family: var(--serif); font-size: clamp(2rem,4.4vw,3rem); font-weight:400; }
+.footer-cta h2 em{ color: var(--gold); }
+.footer-cta p{ margin-top:18px; color: rgba(255,247,205,0.68); }
+.footer-cta .btn{ margin-top:36px; }
+
+.footer-top{
+  max-width: var(--container); margin: 0 auto; padding: 0 24px 80px;
+  display:grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 56px;
+}
+.footer-brand p{ margin: 22px 0 26px; color: rgba(255,247,205,0.6); font-size:0.9rem; line-height:1.6; max-width: 320px; }
+.footer-social{ display:flex; gap: 14px; }
+.footer-social a{
+  width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,247,205,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:0.7rem; color: rgba(255,247,205,0.75);
+  transition: all .3s var(--ease);
+}
+.footer-social a:hover{ background: var(--gold); color: var(--navy-deep); border-color: var(--gold); transform: translateY(-3px); }
+.footer-col h3{ font-family: var(--serif); font-weight:500; font-size:1.08rem; margin-bottom: 20px; color: var(--gold-soft); }
+.footer-col{ display:flex; flex-direction:column; gap: 13px; }
+.footer-col a, .footer-col p{ font-size: 0.87rem; color: rgba(255,247,205,0.62); transition: color .3s ease; }
+.footer-col a:hover{ color: var(--gold); }
+.footer-bottom{
+  max-width: var(--container); margin:0 auto; padding: 28px 24px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  border-top: 1px solid rgba(255,247,205,0.08); font-size: 0.77rem; color: rgba(255,247,205,0.45);
+}
+.footer-legal{ display:flex; gap: 22px; }
+
+/* ============================================================
+   RESPONSIVE — mobile-first breakpoints
+============================================================ */
+@media (max-width: 1080px){
+  .nav-links{ display:none; }
+  .nav-burger{ display:flex; }
+  .nav-cta .btn-nav{ display:none; }
+  .footer-top{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px){
+  section{ padding: 80px 0; }
+  .hero-content{ padding: 140px 20px 100px; }
+  .footer-top{ grid-template-columns: 1fr; padding: 0 20px 60px; }
+  .footer-bottom{ padding: 24px 20px; }
+  .page-header{ padding: 160px 20px 90px; min-height:52vh; }
+  .floating-cta{ right:16px; bottom:16px; }
+  .floating-cta-toggle{ width:56px; height:56px; }
+  .floating-cta-item{ font-size:0.8rem; padding: 11px 18px 11px 12px; }
+}

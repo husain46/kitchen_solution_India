@@ -1,0 +1,125 @@
+/* ============================================================
+   KITCHEN SERVICES INDIA — V2.0 HOME PAGE STYLES
+============================================================ */
+
+.cta-wrap{ max-width: var(--container); margin: 56px auto 0; padding: 0 24px; text-align:center; }
+
+/* ---------- Hero badge/tagline reveal states (fade-in on load) ---------- */
+.hero-badge, .hero-tagline, .hero-ctas, .hero-scroll-cue, .hero-sketch-panel{ opacity:0; transition: opacity 1s var(--ease-soft); }
+.hero-badge.in, .hero-tagline.in, .hero-ctas.in, .hero-scroll-cue.in, .hero-sketch-panel.in{ opacity:1; }
+
+/* ---------- Stats band ---------- */
+.stats-band{ background: var(--ivory-soft); padding: 90px 0; }
+.stats-grid{
+  max-width: var(--container); margin:0 auto; padding: 0 24px;
+  display:grid; grid-template-columns: repeat(4,1fr); gap: 32px; text-align:center;
+}
+.stat-item{ display:flex; flex-direction:column; gap:8px; }
+.stat-num{ font-family: var(--serif); font-size: clamp(2.4rem,5vw,3.4rem); color: var(--navy); line-height:1; }
+.stat-label{ font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-soft); }
+
+/* ---------- About Preview ---------- */
+.about-preview{
+  display:grid; grid-template-columns: 0.9fr 1fr; gap: 80px; align-items:center;
+  max-width: var(--container); margin: 0 auto; padding: 130px 24px;
+}
+.about-preview-media{ position:relative; border-radius: var(--r-xl); overflow:hidden; aspect-ratio: 4/5; box-shadow: 0 34px 70px rgba(13,26,99,0.14); }
+.about-preview-badge{
+  position:absolute; bottom:24px; left:24px; background: var(--ivory); color: var(--navy);
+  padding: 16px 22px; border-radius: var(--r-md); text-align:center; box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+}
+.about-preview-badge .serif{ display:block; font-family: var(--serif); font-style:italic; font-size:0.85rem; }
+.about-preview-badge .year{ display:block; font-family: var(--serif); font-size:1.6rem; font-weight:500; }
+.about-preview-content .btn{ margin-top: 34px; }
+
+/* ---------- Services grid ---------- */
+.services-band{ background: var(--white); }
+.services-grid{
+  max-width: var(--container); margin:0 auto; padding: 0 24px;
+  display:grid; grid-template-columns: repeat(4,1fr); gap: 22px;
+}
+.service-tile{
+  position:relative; padding: 40px 28px; border-radius: var(--r-lg); background: var(--ivory-soft);
+  border: 1px solid var(--line); transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .4s ease;
+  overflow:hidden;
+}
+.service-tile:hover{ transform: translateY(-8px); box-shadow: 0 26px 54px rgba(13,26,99,0.12); background: var(--white); }
+.service-tile-num{ font-family: var(--serif); font-size:0.85rem; color: var(--gold); display:block; margin-bottom:22px; }
+.service-tile h3{ font-family: var(--serif); font-size:1.4rem; color: var(--navy); font-weight:500; margin-bottom:12px; }
+.service-tile p{ font-size:0.9rem; color: var(--ink-soft); line-height:1.55; }
+.service-tile-arrow{ display:inline-block; margin-top:20px; color: var(--navy); transition: transform .4s var(--ease); }
+.service-tile:hover .service-tile-arrow{ transform: translateX(6px); color: var(--gold); }
+
+/* ---------- Service Areas band (navy, light text) ---------- */
+.areas-band{ background: var(--navy); position:relative; }
+.areas-pills{
+  max-width: var(--container); margin:0 auto; padding: 0 24px;
+  display:flex; flex-wrap:wrap; justify-content:center; gap: 14px;
+}
+.areas-pills span{
+  padding: 12px 26px; border: 1px solid rgba(255,247,205,0.25); border-radius: var(--r-pill);
+  font-size: 0.85rem; color: var(--ivory); transition: all .3s ease;
+}
+.areas-pills span:hover{ background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+
+/* ---------- Brands marquee ---------- */
+.brands-band{ background: var(--ivory-soft); }
+.brand-marquee{ overflow:hidden; width:100%; margin-bottom: 30px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+.brand-track{ display:flex; gap: 100px; width: max-content; animation: marquee 30s linear infinite; }
+.brand-track span{ font-family: var(--serif); font-size: 2.2rem; color: var(--navy); opacity:0.32; white-space:nowrap; font-style: italic; }
+@keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+/* ---------- Gallery preview ---------- */
+
+/* ---------- Why band ---------- */
+.why-band{
+  display:grid; grid-template-columns: 0.85fr 1fr; gap: 80px; align-items:center;
+  max-width: var(--container); margin: 0 auto; padding: 130px 24px;
+}
+.why-media{ border-radius: var(--r-xl); overflow:hidden; aspect-ratio: 4/5; box-shadow: 0 34px 70px rgba(13,26,99,0.14); }
+.why-list{ margin-top: 44px; display:flex; flex-direction:column; gap: 30px; }
+.why-item{ display:flex; gap:20px; }
+.why-num{ font-family: var(--serif); color: var(--gold); font-size:1.1rem; flex-shrink:0; }
+.why-item h3{ font-family: var(--serif); font-size:1.25rem; color: var(--navy); font-weight:500; margin-bottom:8px; }
+.why-item p{ color: var(--ink-soft); line-height:1.6; font-size:0.92rem; max-width: 420px; }
+
+/* ---------- Testimonials ---------- */
+.testimonials-band{ background: var(--navy); }
+.testi-grid{ max-width: var(--container); margin:0 auto; padding: 0 24px; display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.testi-card{
+  background: rgba(255,247,205,0.05); border: 1px solid rgba(255,247,205,0.12); border-radius: var(--r-lg);
+  padding: 38px 32px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.testi-card p{ font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height:1.5; color: var(--ivory); }
+.testi-card cite{ display:block; margin-top:24px; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--gold-soft); font-style:normal; }
+
+/* ---------- Process ---------- */
+.process-band{ background: var(--ivory-soft); }
+.process-grid{ max-width: var(--container); margin:0 auto; padding: 0 24px; display:grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.process-tile{ text-align:center; padding: 20px; }
+.process-tile-num{
+  width:56px; height:56px; border-radius:50%; background: var(--navy); color: var(--gold-soft);
+  display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:1.2rem;
+  margin: 0 auto 24px;
+}
+.process-tile h3{ font-family: var(--serif); font-size:1.25rem; color: var(--navy); margin-bottom:10px; font-weight:500; }
+.process-tile p{ font-size:0.88rem; color: var(--ink-soft); line-height:1.55; max-width:220px; margin:0 auto; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px){
+  .about-preview, .why-band{ grid-template-columns:1fr; gap:50px; }
+  .services-grid{ grid-template-columns: repeat(2,1fr); }
+  .stats-grid{ grid-template-columns: repeat(2,1fr); gap:40px; }
+  .testi-grid{ grid-template-columns: 1fr; }
+  .process-grid{ grid-template-columns: repeat(2,1fr); gap:36px; }
+}
+@media (max-width: 720px){
+  .about-preview, .why-band{ padding: 90px 20px; }
+  .services-grid{ grid-template-columns: 1fr; padding: 0 20px; }
+  .stats-grid{ padding: 0 20px; }
+  .process-grid{ grid-template-columns: 1fr; padding: 0 20px; }
+  .areas-pills{ padding: 0 20px; }
+  .cta-wrap{ padding: 0 20px; }
+}

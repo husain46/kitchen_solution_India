@@ -43,12 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
     burger.setAttribute('aria-expanded', 'false');
     function closeMenu(){
       mobileMenu.classList.remove('open');
+      burger.classList.remove('active');
       document.body.classList.remove('menu-open');
       burger.setAttribute('aria-expanded', 'false');
       burger.setAttribute('aria-label', 'Open menu');
     }
     function openMenu(){
       mobileMenu.classList.add('open');
+      burger.classList.add('active');
       document.body.classList.add('menu-open');
       burger.setAttribute('aria-expanded', 'true');
       burger.setAttribute('aria-label', 'Close menu');

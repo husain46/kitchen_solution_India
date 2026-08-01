@@ -24,6 +24,7 @@
   max-width: var(--container); margin: 0 auto; padding: 130px 24px;
 }
 .about-preview-media{ position:relative; border-radius: var(--r-xl); overflow:hidden; aspect-ratio: 4/5; box-shadow: 0 34px 70px rgba(13,26,99,0.14); }
+.about-preview-media img{ width:100%; height:100%; object-fit:cover; }
 .about-preview-badge{
   position:absolute; bottom:24px; left:24px; background: var(--ivory); color: var(--navy);
   padding: 16px 22px; border-radius: var(--r-md); text-align:center; box-shadow: 0 14px 30px rgba(0,0,0,0.2);
@@ -79,6 +80,7 @@
   max-width: var(--container); margin: 0 auto; padding: 130px 24px;
 }
 .why-media{ border-radius: var(--r-xl); overflow:hidden; aspect-ratio: 4/5; box-shadow: 0 34px 70px rgba(13,26,99,0.14); }
+.why-media img{ width:100%; height:100%; object-fit:cover; }
 .why-list{ margin-top: 44px; display:flex; flex-direction:column; gap: 30px; }
 .why-item{ display:flex; gap:20px; }
 .why-num{ font-family: var(--serif); color: var(--gold); font-size:1.1rem; flex-shrink:0; }

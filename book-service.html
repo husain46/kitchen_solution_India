@@ -111,6 +111,7 @@
         <div class="service-select-card" data-value="Kitchen Installation">Kitchen Installation</div>
         <div class="service-select-card" data-value="Annual Maintenance (AMC)">Annual Maintenance (AMC)</div>
       </div>
+      <p class="service-select-help">Don't see what you need? <a href="tel:+919821669056">Call us</a> or <a href="https://wa.me/919821669056?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20kitchen%20service." target="_blank" rel="noopener">WhatsApp us</a> and we'll help you sort it out.</p>
       <p class="form-error" id="serviceError" style="display:none;">Please select a service.</p>
       <div class="booking-nav"><span></span><button type="button" class="btn btn-primary magnetic" id="toStep2">Continue <span>→</span></button></div>
     </div>
@@ -156,7 +157,7 @@
       <p>Luxury modular kitchens, appliance repair and renovation across Mumbai, Navi Mumbai &amp; Thane since 1997.</p>
     </div>
     <div class="footer-col"><h3>Quick Links</h3><a href="about.html">About</a><a href="services.html">Services</a><a href="brands.html">Brands</a><a href="appliances.html">Appliances</a><a href="service-areas.html">Service Areas</a></div>
-    <div class="footer-col"><h3>Contact Us</h3><p class="footer-owner">Saif Khan, Founder</p><a href="tel:+919167302254">Call: +91 91673 02254</a><a href="tel:+919821669056">Call: +91 98216 69056</a><a href="https://wa.me/919167302254?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20kitchen%20service." target="_blank" rel="noopener">WhatsApp Us <span class="sr-only">(opens in new tab)</span></a><a href="mailto:kitchensolutionsindia7@gmail.com">kitchensolutionsindia7@gmail.com</a><p>B-110, Laram Centre, M.A. Road, Opp. Andheri Railway Station, Andheri West, Mumbai – 400058</p></div>
+    <div class="footer-col"><h3>Contact Us</h3><p class="footer-owner">Saif Khan, Founder</p><a href="tel:+919821669056">Call: +91 98216 69056</a><a href="tel:+919167302254">Call: +91 91673 02254</a><a href="https://wa.me/919821669056?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20kitchen%20service." target="_blank" rel="noopener">WhatsApp Us <span class="sr-only">(opens in new tab)</span></a><a href="mailto:kitchensolutionsindia7@gmail.com">kitchensolutionsindia7@gmail.com</a><p>B-110, Laram Centre, M.A. Road, Opp. Andheri Railway Station, Andheri West, Mumbai – 400058</p></div>
     <div class="footer-col"><h3>Work With Us</h3><p>Interested in joining our team or partnering with us?</p><a href="mailto:kitchensolutionsindia7@gmail.com?subject=Work%20With%20Kitchen%20Services%20India">Get in touch</a></div>
   </div>
   <div class="footer-bottom"><p>© 2026 Kitchen Solutions India. All rights reserved.</p><div class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a></div></div>
@@ -165,9 +166,9 @@
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="floating-cta" id="floatingCta">
   <div class="floating-cta-panel">
-    <a class="floating-cta-item call" href="tel:+919167302254"><span class="icon">C</span>Call: +91 91673 02254</a>
-    <a class="floating-cta-item whatsapp" href="https://wa.me/919167302254?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20kitchen%20service." target="_blank" rel="noopener"><span class="icon">W</span>WhatsApp Us <span class="sr-only">(opens in new tab)</span></a>
     <a class="floating-cta-item call" href="tel:+919821669056"><span class="icon">C</span>Call: +91 98216 69056</a>
+    <a class="floating-cta-item whatsapp" href="https://wa.me/919821669056?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20a%20kitchen%20service." target="_blank" rel="noopener"><span class="icon">W</span>WhatsApp Us <span class="sr-only">(opens in new tab)</span></a>
+    <a class="floating-cta-item call" href="tel:+919167302254"><span class="icon">C</span>Call: +91 91673 02254</a>
   </div>
   <button class="floating-cta-toggle" id="floatingCtaToggle" aria-expanded="false" aria-label="Contact options">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -178,6 +179,11 @@
 <script src="js/main.js"></script>
 <script>
 (function(){
+  const dateInput = document.getElementById('bDate');
+  const today = new Date();
+  const todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  dateInput.setAttribute('min', todayStr);
+
   let selectedService = null;
   const grid = document.getElementById('serviceGrid');
   grid.querySelectorAll('.service-select-card').forEach(card => {
@@ -200,7 +206,9 @@
     });
     document.getElementById('line1').style.width = step >= 2 ? '100%' : '0%';
     document.getElementById('line2').style.width = step >= 3 ? '100%' : '0%';
-    window.scrollTo({ top: document.getElementById('bookingForm').offsetTop - 140, behavior: 'smooth' });
+    const targetY = document.getElementById('bookingForm').offsetTop - 140;
+    if (window.lenis) window.lenis.scrollTo(targetY, { duration: 1 });
+    else window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 
   document.getElementById('toStep2').addEventListener('click', () => {
@@ -224,6 +232,14 @@
     if (valid) goTo(3);
   });
   document.getElementById('backTo2').addEventListener('click', () => goTo(2));
+
+  document.getElementById('bookingForm').addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    const activePanel = document.querySelector('.booking-panel.active');
+    const step = parseInt(activePanel.getAttribute('data-panel'), 10);
+    if (step === 1) { e.preventDefault(); document.getElementById('toStep2').click(); }
+    else if (step === 2) { e.preventDefault(); document.getElementById('toStep3').click(); }
+  });
 
   document.getElementById('bookingForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -255,8 +271,8 @@
       + `Preferred Time: ${slot}`;
 
     const encoded = encodeURIComponent(text);
-    document.getElementById('waSendPrimary').href = `https://wa.me/919167302254?text=${encoded}`;
-    document.getElementById('waSendSecondary').href = `https://wa.me/919821669056?text=${encoded}`;
+    document.getElementById('waSendPrimary').href = `https://wa.me/919821669056?text=${encoded}`;
+    document.getElementById('waSendSecondary').href = `https://wa.me/919167302254?text=${encoded}`;
 
     document.getElementById('bookingForm').style.display = 'none';
     document.querySelector('.booking-progress').style.display = 'none';

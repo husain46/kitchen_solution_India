@@ -7,9 +7,15 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Lenis smooth scroll (graceful fallback) ---------- */
   try {
     if (window.Lenis) {
-      const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 1,
+      });
       function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
       requestAnimationFrame(raf);
+      window.lenis = lenis;
     }
   } catch(e){}
 
@@ -20,21 +26,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
     if(progressFill) progressFill.style.width = scrolled + '%';
   }
-  window.addEventListener('scroll', updateProgress);
 
   /* ---------- Nav: scrolled state + auto-hide on scroll down ---------- */
   const nav = document.getElementById('nav');
   let lastScroll = 0;
-  function updateNav(){
+  function updateNav(y){
     if (!nav) return;
-    const y = window.scrollY;
     nav.classList.toggle('scrolled', y > 40);
     if (y > lastScroll && y > 160) nav.classList.add('hide-nav');
     else nav.classList.remove('hide-nav');
     lastScroll = y;
   }
-  window.addEventListener('scroll', updateNav);
-  updateNav();
+  updateNav(window.scrollY);
 
   /* ---------- Mobile menu ---------- */
   const burger = document.getElementById('navBurger');
@@ -172,11 +175,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Hero parallax ---------- */
   const heroImg = document.querySelector('.hero-media img');
-  window.addEventListener('scroll', () => {
+  function updateHeroParallax(y){
     if (!heroImg) return;
-    const y = window.scrollY;
     if (y < window.innerHeight) heroImg.style.transform = `scale(1.06) translateY(${y * 0.12}px)`;
-  });
+  }
+
+  /* ---------- Single rAF-batched scroll updater ----------
+     Runs all scroll-driven reads/writes together once per frame instead of
+     as separate 'scroll' listeners, so the desktop wheel path (which Lenis
+     drives at a steady per-frame rate) doesn't thrash layout with repeated
+     synchronous style writes. Touch scrolling is unaffected either way
+     since it's handled natively by the browser. */
+  let scrollTicking = false;
+  function onScroll(){
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      updateProgress();
+      updateNav(y);
+      updateHeroParallax(y);
+      scrollTicking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- FAQ accordion (shared pattern) ---------- */
   document.querySelectorAll('.faq-item').forEach(item => {

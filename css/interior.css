@@ -17,7 +17,7 @@
   display:flex; align-items:center; justify-content:center;
 }
 .founder-media img{ width:100%; height:100%; object-fit:cover; }
-.founder-name{ font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; color: var(--ink-soft); }
+.founder-name{ font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; color: var(--ink-soft); margin-top:22px; }
 
 /* ---------- Mission / Vision / Promise ---------- */
 .mvv-section{ background: var(--white); }
@@ -54,7 +54,7 @@
 }
 .process-media{ border-radius: var(--r-xl); overflow:hidden; aspect-ratio: 9/11; position:sticky; top: 110px; box-shadow: 0 34px 70px rgba(13,26,99,0.16); }
 .process-media img{ width:100%; height:100%; object-fit:cover; }
-.process-steps{ display:flex; flex-direction:column; }
+.process-steps{ display:flex; flex-direction:column; margin-top:36px; }
 .process-step{ display:flex; gap: 26px; padding: 34px 0; border-bottom: 1px solid var(--line); }
 .process-step:first-child{ padding-top:0; }
 .process-step-num{
@@ -172,7 +172,11 @@
 }
 .area-search-result.show{ opacity:1; }
 .area-search-result.found{ color: var(--success); }
-.area-search-result.not-found{ color: #B3452E; }
+.area-search-result.not-found{
+  color: var(--ink); font-weight:500; background: var(--ivory-soft); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 16px 20px; text-align:left; line-height:1.6;
+}
+.area-search-result.not-found a{ color: var(--navy); font-weight:700; text-decoration:underline; }
 
 /* Desktop: primary full-width on top, three secondaries in one equal row below */
 @media (min-width: 1081px){
@@ -270,7 +274,7 @@
 .form-field{ position:relative; margin-bottom: 28px; }
 .form-field input, .form-field select, .form-field textarea{
   width:100%; padding: 20px 20px 10px; border-radius: var(--r-md); border: 1.5px solid var(--line);
-  background: var(--white); font-family: var(--sans); font-size:0.95rem; color: var(--ink);
+  background: var(--white); font-family: var(--sans); font-size:16px; color: var(--ink);
   transition: border-color .3s ease; outline:none;
 }
 .form-field textarea{ min-height: 130px; resize: vertical; padding-top:24px; }
@@ -308,9 +312,11 @@
 .service-select-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin-bottom:30px; }
 .service-select-card{
   padding: 18px 20px; border: 1.5px solid var(--line); border-radius: var(--r-md); font-size:0.88rem; color: var(--navy);
-  cursor:pointer; transition: all .3s ease;
+  cursor:pointer; touch-action: manipulation; transition: all .3s ease;
 }
 .service-select-card.selected, .service-select-card:hover{ border-color: var(--navy); background: var(--ivory-soft); }
+.service-select-help{ font-size:0.85rem; color: var(--ink-soft); margin-top:-16px; margin-bottom:20px; }
+.service-select-help a{ color: var(--navy); font-weight:600; text-decoration:underline; }
 .booking-nav{ display:flex; justify-content:space-between; margin-top: 40px; }
 .booking-success{ text-align:center; padding: 40px 0; display:none; }
 .booking-success.show{ display:block; animation: fadeUp .6s var(--ease); }

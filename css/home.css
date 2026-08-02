@@ -37,7 +37,7 @@
 .services-band{ background: var(--white); }
 .services-grid{
   max-width: var(--container); margin:0 auto; padding: 0 24px;
-  display:grid; grid-template-columns: repeat(4,1fr); gap: 22px;
+  display:grid; grid-template-columns: repeat(3,1fr); gap: 22px;
 }
 .service-tile{
   position:relative; padding: 40px 28px; border-radius: var(--r-lg); background: var(--ivory-soft);
